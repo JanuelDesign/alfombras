@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LOOM | Silent Luxury Flooring</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #5A6B65;
+            --primary-light: #8AA29E;
+            --primary-dark: #3D4A45;
+            --accent: #C4B5A5;
+            --accent-light: #E3C4B5;
+            --bg: #FDFBF7;
+            --surface: #FFFFFF;
+            --text: #3D3D3D;
+            --text-muted: #8A8A8A;
+            --border: rgba(90, 107, 101, 0.12);
+            --shadow-sm: 0 2px 8px rgba(61, 61, 61, 0.04);
+            --shadow-md: 0 8px 30px rgba(61, 61, 61, 0.06);
+            --shadow-lg: 0 20px 50px rgba(61, 61, 61, 0.10);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.2;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Scrollbar moderna */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 3px;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Header Moderno */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .logo::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav {
+            display: flex;
+            gap: clamp(16px, 3vw, 40px);
+            align-items: center;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav a:hover {
+            color: var(--primary);
+        }
+
+        .nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(90, 107, 101, 0.3);
+            white-space: nowrap;
+            min-height: 44px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(90, 107, 101, 0.4);
+            background: var(--primary-light);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            min-height: 44px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Moderno */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FDFBF7 0%, #F5F0EB 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -5%;
+            width: min(600px, 80vw);
+            height: min(600px, 80vw);
+            background: radial-gradient(circle, rgba(196,181,165,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: clamp(30px, 5vw, 60px);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(27, 67, 50, 0.08);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(27, 67, 50, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            color: #C4B5A5;
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: clamp(20px, 4vw, 40px);
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .stat-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: clamp(400px, 50vw, 600px);
+            width: 100%;
+        }
+
+        .hero-image-main {
+            width: 90%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image-secondary {
+            width: min(300px, 50%);
+            height: min(200px, 35%);
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            position: absolute;
+            bottom: 5%;
+            left: 0;
+            z-index: 3;
+            box-shadow: var(--shadow-md);
+            border: 4px solid white;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: clamp(12px, 2vw, 20px);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+        }
+
+        .floating-card.top {
+            top: 5%;
+            left: -5%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card.bottom {
+            bottom: 20%;
+            right: -5%;
+            animation: float 5s ease-in-out infinite 1s;
+        }
+
+        .floating-card i {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            color: #C4B5A5;
+        }
+
+        /* Sección Beneficios Mejorada */
+        .benefits {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto clamp(40px, 6vw, 60px);
+            padding: 0 20px;
+        }
+
+        .section-tag {
+            color: #C4B5A5;
+            font-weight: 700;
+            font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 3rem);
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .benefit-card {
+            background: var(--bg);
+            padding: clamp(24px, 4vw, 40px);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border);
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-icon {
+            width: clamp(50px, 8vw, 60px);
+            height: clamp(50px, 8vw, 60px);
+            background: white;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .benefit-card h3 {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .benefit-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        /* Proceso - Nueva Sección */
+        .process {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: linear-gradient(to bottom, white, #FDFBF7);
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 0;
+        }
+
+        .step-item {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 200px;
+            flex: 1;
+        }
+
+        .step-number {
+            width: clamp(50px, 8vw, 80px);
+            height: clamp(50px, 8vw, 80px);
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.25rem, 3vw, 1.8rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 auto 16px;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-item.active .step-number {
+            background: #5A6B65;
+            color: white;
+        }
+
+        .step-item h4 {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+
+        .step-item p {
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Galería - Nueva Sección */
+        .gallery {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: clamp(150px, 20vw, 300px);
+            gap: clamp(10px, 2vw, 20px);
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(27, 67, 50, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: clamp(12px, 3vw, 24px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-size: clamp(0.9rem, 2vw, 1.25rem);
+            margin-bottom: 4px;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.8);
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        /* Productos Mejorados */
+        .products {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: var(--bg);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image {
+            position: relative;
+            height: clamp(200px, 30vw, 280px);
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-content {
+            padding: clamp(20px, 3vw, 28px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-content h3 {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+
+        .product-content p {
+            color: var(--text-muted);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .btn-select {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.3s ease;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            white-space: nowrap;
+        }
+
+        .btn-select:hover {
+            gap: 10px;
+        }
+
+        /* Testimonios Mejorados */
+        .testimonials {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: linear-gradient(135deg, #3D4A45 0%, #5A6B65 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 5%;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: min(300px, 30vw);
+            opacity: 0.05;
+            line-height: 1;
+        }
+
+        .testimonials .section-title {
+            color: white;
+            text-align: center;
+            margin-bottom: clamp(40px, 6vw, 60px);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            padding: clamp(24px, 4vw, 40px);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .testimonial-stars {
+            color: var(--accent-light);
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+        }
+
+        .testimonial-text {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            line-height: 1.8;
+            margin-bottom: 24px;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: clamp(40px, 8vw, 50px);
+            height: clamp(40px, 8vw, 50px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .author-info h5 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            margin-bottom: 2px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .author-info span {
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            opacity: 0.7;
+        }
+
+        /* FAQ - Nueva Sección */
+        .faq {
+            padding: clamp(60px, 10vw, 100px) 0;
+            background: white;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(27, 67, 50, 0.2);
+        }
+
+        .faq-question {
+            padding: clamp(16px, 3vw, 24px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: white;
+            transition: var(--transition);
+            gap: 16px;
+        }
+
+        .faq-question h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--primary-dark);
+            line-height: 1.4;
+        }
+
+        .faq-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            background: var(--primary);
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--bg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding: 0 clamp(16px, 3vw, 24px) clamp(16px, 3vw, 24px);
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        /* Footer Mejorado */
+        .footer {
+            background: #3D4A45;
+            color: white;
+            padding: clamp(40px, 8vw, 80px) 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: clamp(30px, 5vw, 60px);
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.5);
+            font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+            flex-wrap: wrap;
+            gap: 12px;
+            text-align: center;
+        }
+
+        /* MODAL CONFIGURADOR V2 - UX/UI MEJORADA Y RESPONSIVE */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(61, 74, 69, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: flex-end;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            height: auto;
+            overflow-y: auto;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            position: relative;
+            box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.3);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        @media (min-width: 640px) {
+            .modal {
+                align-items: center;
+                padding: 20px;
+            }
+            .modal-content {
+                border-radius: var(--radius-lg);
+                transform: scale(0.9);
+                max-height: 85vh;
+            }
+            .modal.active .modal-content {
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: clamp(16px, 4vw, 24px) clamp(20px, 5vw, 40px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+            gap: 16px;
+        }
+
+        .modal-title {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .modal-subtitle {
+            color: var(--text-muted);
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
+            margin: 0;
+        }
+
+        .close-modal {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .close-modal:hover {
+            background: var(--bg);
+            transform: rotate(90deg);
+            color: var(--primary);
+        }
+
+        .modal-body {
+            padding: clamp(20px, 4vw, 40px);
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* Progress Steps Mejorado y Responsive */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: clamp(24px, 4vw, 40px);
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            padding: 0 4px;
+            flex: 1;
+            max-width: 80px;
+        }
+
+        .step-circle {
+            width: clamp(32px, 6vw, 40px);
+            height: clamp(32px, 6vw, 40px);
+            border-radius: 50%;
+            background: white;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        .progress-step.active .step-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed .step-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .step-label {
+            font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--primary);
+        }
+
+        @media (max-width: 480px) {
+            .step-label {
+                display: none;
+            }
+            .progress-step {
+                max-width: none;
+            }
+        }
+
+        .config-step {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .config-step.active {
+            display: block;
+        }
+
+        /* Selector Visual de Productos - RESPONSIVE */
+        .product-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(12px, 3vw, 20px);
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .product-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-option {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: clamp(16px, 3vw, 24px);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-option::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(27,67,50,0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-option:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-option.selected {
+            border-color: var(--primary);
+            background: rgba(27, 67, 50, 0.02);
+        }
+
+        .product-option.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+        }
+
+        .product-option-icon {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            color: var(--primary);
+            margin-bottom: 12px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-option h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+        }
+
+        .product-option p {
+            font-size: clamp(0.8rem, 2vw, 0.85rem);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Inputs Modernos y Responsive */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary-dark);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            transition: var(--transition);
+            background: white;
+            min-height: 48px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
+        }
+
+        textarea {
+            padding-left: 14px;
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        /* Grid de Estilos Filtrados - RESPONSIVE */
+        .styles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .styles-header h4 {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+        }
+
+        .styles-filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+            gap: clamp(12px, 2vw, 20px);
+            max-height: 50vh;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        @media (min-width: 640px) {
+            .styles-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .styles-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-height: 400px;
+            }
+        }
+
+        .style-card {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+            position: relative;
+        }
+
+        .style-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-light);
+        }
+
+        .style-card.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.1);
+        }
+
+        .style-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .style-image {
+            position: relative;
+            height: clamp(100px, 20vw, 140px);
+            overflow: hidden;
+        }
+
+        .style-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .style-card:hover .style-image img {
+            transform: scale(1.1);
+        }
+
+        .style-info {
+            padding: 12px;
+        }
+
+        .style-info h5 {
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: var(--primary-dark);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .style-info p {
+            font-size: clamp(0.75rem, 1.8vw, 0.8rem);
+            color: var(--text-muted);
+        }
+
+        .style-meta {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+            font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+            color: #C4B5A5;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        /* Resumen Visual */
+        .summary-card {
+            background: linear-gradient(135deg, #FDFBF7, white);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: clamp(16px, 3vw, 24px);
+            margin-bottom: 24px;
+        }
+
+        .summary-title {
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: var(--text-muted);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .summary-value {
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-align: right;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        /* Botones de Navegación del Modal */
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            gap: 12px;
+            flex-wrap: wrap-reverse;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            flex: 1;
+            justify-content: center;
+            min-height: 48px;
+        }
+
+        .btn-back:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-next, .btn-submit {
+            background: linear-gradient(135deg, #5A6B65, #8AA29E);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            box-shadow: 0 4px 15px rgba(90, 107, 101, 0.3);
+            flex: 2;
+            justify-content: center;
+            min-height: 48px;
+            min-width: 140px;
+        }
+
+        .btn-next:hover, .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(90, 107, 101, 0.4);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ====== MEDIA QUERIES ESPECÍFICAS ====== */
+
+        /* Tablet y Desktop pequeño */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                order: 2;
+            }
+            
+            .hero-visual {
+                order: 1;
+                height: 400px;
+                max-width: 600px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            
+            .hero-image-main {
+                width: 85%;
+                right: 5%;
+            }
+            
+            .hero-image-secondary {
+                left: 5%;
+            }
+            
+            .floating-card.top {
+                left: 0;
+            }
+            
+            .floating-card.bottom {
+                right: 0;
+            }
+            
+            .hero-actions {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .process-steps::before {
+                display: none;
+            }
+
+            .process-steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .step-item {
+                max-width: 100%;
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 16px;
+                text-align: left;
+                align-items: center;
+            }
+
+            .step-number {
+                margin: 0;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: clamp(150px, 25vw, 250px);
+            }
+
+            .gallery-item.large,
+            .gallery-item.wide {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero {
+                padding-top: 80px;
+            }
+
+            .hero-visual {
+                height: 350px;
+            }
+
+            .hero-image-secondary {
+                display: none;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 250px;
+            }
+
+            .gallery-item.large,
+            .gallery-item.wide {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+        }
+
+        /* Mobile pequeño */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 16px;
+                align-items: center;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn-back, .btn-next {
+                width: 100%;
+            }
+
+            .styles-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Notificación Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #3D4A45;
+            color: white;
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 3000;
+            max-width: 90vw;
+            width: max-content;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-light);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 480px) {
+            .toast {
+                width: calc(100% - 40px);
+                max-width: none;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">LOOM</a>
+            <nav class="nav">
+                <a href="#productos">Productos</a>
+                <a href="#proceso">Proceso</a>
+                <a href="#galeria">Galería</a>
+                <a href="#faq">FAQ</a>
+                <button class="btn-primary" id="openModalBtn">
+                    <i class="fas fa-calculator"></i>
+                    <span>Cotizar</span>
+                </button>
+            </nav>
+            <button class="mobile-menu-btn" onclick="alert('Menú móvil en desarrollo')">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content animate-in">
+                <div class="badge">
+                    <i class="fas fa-award"></i>
+                    <span>Acoustic Luxury · Januel Design</span>
+                </div>
+                <h1>Experiencia acústica <span>silenciosa</span> en cada paso</h1>
+                <p class="hero-description">
+                    Pisos y alfombras de lujo diseñados para absorber el ruido y elevar la experiencia sensorial de tus espacios.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn-primary" id="heroCta">
+                        Configurar
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('galeria').scrollIntoView({behavior: 'smooth'})">
+                        Ver proyectos
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>Silent</h4>
+                        <p>Certified</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Acoustic</h4>
+                        <p>Absorción</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Lujo</h4>
+                        <p>Sensorial</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&auto=format&fit=crop&q=80" 
+                     alt="Alfombra moderna" 
+                     class="hero-image-main">
+                <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=400&auto=format&fit=crop&q=80" 
+                     alt="Detalle textura" 
+                     class="hero-image-secondary">
+                
+                <div class="floating-card top">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <strong>Acoustic</strong>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">Absorción sonora premium</p>
+                    </div>
+                </div>
+                
+                <div class="floating-card bottom">
+                    <i class="fas fa-truck-fast"></i>
+                    <div>
+                        <strong>Silent Certified</strong>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">Calidad acústica garantizada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Silent Luxury</span>
+                <h2 class="section-title">Diseño que se escucha en el silencio</h2>
+                <p class="section-subtitle">
+                    Tecnología acústica de precisión combinada con artesanía textil de lujo.
+                </p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Absorción acústica</h3>
+                    <p>Reduce el ruido ambiental hasta en un 70%. Ideal para espacios que demandan tranquilidad.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Materiales sensoriales</h3>
+                    <p>Lana merino, fieltro acústico y texturas diseñadas para el tacto y el silencio.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Silent Certified</h3>
+                    <p>Certificación acústica internacional. Garantía de calidad sonora y textil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="process" id="proceso">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nuestro proceso</span>
+                <h2 class="section-title">Del ruido al silencio</h2>
+            </div>
+            <div class="process-steps">
+                <div class="step-item active">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4>Consulta</h4>
+                        <p>Evaluación acústica</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4>Diseño</h4>
+                        <p>Render acústico 3D</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4>Fabricación</h4>
+                        <p>Telar artesanal</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h4>Instalación</h4>
+                        <p>Calibración acústica</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Inspiración</span>
+                <h2 class="section-title">Espacios silenciados</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&auto=format&fit=crop&q=80" alt="Proyecto">
+                    <div class="gallery-overlay">
+                        <h4>Spa Privado</h4>
+                        <p>Absorción total 40m²</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400&auto=format&fit=crop&q=80" alt="Proyecto">
+                    <div class="gallery-overlay">
+                        <h4>Suite Master</h4>
+                        <p>Piso acústico</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400&auto=format&fit=crop&q=80" alt="Proyecto">
+                    <div class="gallery-overlay">
+                        <h4>Oficina Tech</h4>
+                        <p>Silent workspace</p>
+                    </div>
+                </div>
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80" alt="Proyecto">
+                    <div class="gallery-overlay">
+                        <h4>Loft Acústico</h4>
+                        <p>Diseño integral</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="products" id="productos">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Colección</span>
+                <h2 class="section-title">Silent Luxury Collection</h2>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop&q=80" alt="Modular">
+                        <span class="product-badge">Popular</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Alfombras Modulares</h3>
+                        <p>Sistema 50x50cm con núcleo acústico para oficinas y espacios de concentración.</p>
+                        <div class="product-meta">
+                            <span class="product-price">Desde $45/m²</span>
+                            <button class="btn-select" data-product="modular">
+                                Configurar <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1558317374-3c2f0958a7aa?w=600&auto=format&fit=crop&q=80" alt="Rollo">
+                    </div>
+                    <div class="product-content">
+                        <h3>Alfombras de Rollo</h3>
+                        <p>Continuidad perfecta con absorción sonora para residencias y hoteles boutique.</p>
+                        <div class="product-meta">
+                            <span class="product-price">Desde $38/m²</span>
+                            <button class="btn-select" data-product="rollo">
+                                Configurar <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=600&auto=format&fit=crop&q=80" alt="Pisos">
+                        <span class="product-badge">Nuevo</span>
+                    </div>
+                    <div class="product-content">
+                        <h3>Pisos Acústicos</h3>
+                        <p>Vinilo SPC con base acústica, laminado y madera de ingeniería silenciada.</p>
+                        <div class="product-meta">
+                            <span class="product-price">Desde $52/m²</span>
+                            <button class="btn-select" data-product="piso">
+                                Configurar <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Experiencias silenciadas</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"El cambio acústico fue inmediato. Nuestra oficina ahora respira silencio."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Laura" class="author-avatar">
+                        <div class="author-info">
+                            <h5>Laura G.</h5>
+                            <span>Marketing Director</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Superaron mis expectativas. La textura es hipnótica y el silencio, absoluto."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Carlos" class="author-avatar">
+                        <div class="author-info">
+                            <h5>Carlos M.</h5>
+                            <span>Arquitecto</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Excelente asesoramiento acústico. A dos años el piso sigue absorbiendo como el primer día."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Ana" class="author-avatar">
+                        <div class="author-info">
+                            <h5>Ana R.</h5>
+                            <span>Home Stager</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Ayuda</span>
+                <h2 class="section-title">Preguntas frecuentes</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item active">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>¿Cuánto tarda la fabricación a medida?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>15-20 días hábiles desde la aprobación del render acústico. Para proyectos grandes, hasta 25 días.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>¿Ofrecen instalación?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, equipos certificados en todo el país. El costo depende de los m² y complejidad.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h4>¿Puedo solicitar muestras?</h4>
+                        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, hasta 5 muestras físicas gratis. Envío en 2-3 días para ver texturas reales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">LOOM</a>
+                    <p>Silent Luxury Flooring · Januel Design. Especialistas en acústica textil desde 2007.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Alfombras Modulares</a></li>
+                        <li><a href="#">Alfombras de Rollo</a></li>
+                        <li><a href="#">Pisos Acústicos</a></li>
+                        <li><a href="#">Vinilo Silent SPC</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#">Sobre nosotros</a></li>
+                        <li><a href="#">Proyectos</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone" style="margin-right: 8px;"></i> +54 11 2345-6789</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 8px;"></i> hola@loom.com</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> Madrid, ES</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LOOM · Acoustic luxury · Januel Design. Todos los derechos reservados.</p>
+                <p>Diseñado con <i class="fas fa-heart" style="color: #C4B5A5;"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL CONFIGURADOR RESPONSIVE -->
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title">Configura tu experiencia</h3>
+                    <p class="modal-subtitle">Paso <span id="currentStepNum">1</span> de 4</p>
+                </div>
+                <button class="close-modal" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div class="progress-line">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span class="step-label">Producto</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span class="step-label">Medidas</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span class="step-label">Estilo</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-circle">4</div>
+                        <span class="step-label">Contacto</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Selección Visual de Producto -->
+                <div id="step1" class="config-step active">
+                    <h4 style="margin-bottom: 20px; color: var(--primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">¿Qué experiencia acústica buscas?</h4>
+                    <div class="product-selector">
+                        <div class="product-option" data-type="modular" onclick="selectProductType('modular')">
+                            <div class="product-option-icon">
+                                <i class="fas fa-border-all"></i>
+                            </div>
+                            <h4>Alfombra Modular</h4>
+                            <p>Piezas 50x50cm ideales para oficinas y espacios comerciales.</p>
+                        </div>
+                        
+                        <div class="product-option" data-type="rollo" onclick="selectProductType('rollo')">
+                            <div class="product-option-icon">
+                                <i class="fas fa-scroll"></i>
+                            </div>
+                            <h4>Alfombra de Rollo</h4>
+                            <p>Continuidad perfecta para residencias y hoteles.</p>
+                        </div>
+                        
+                        <div class="product-option" data-type="piso" onclick="selectProductType('piso')">
+                            <div class="product-option-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h4>Piso Premium</h4>
+                            <p>Vinilo, laminado o madera de ingeniería.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="pisoOptions" style="display: none; margin-top: 16px; padding: 16px; background: var(--bg); border-radius: var(--radius-sm);">
+                        <label class="form-label">Tipo de piso específico</label>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem;">
+                                <input type="radio" name="floorType" value="vinilo" onchange="updateFloorSubtype('vinilo')">
+                                <span>Vinilo SPC</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem;">
+                                <input type="radio" name="floorType" value="laminado" onchange="updateFloorSubtype('laminado')">
+                                <span>Laminado</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.9rem;">
+                                <input type="radio" name="floorType" value="madera" onchange="updateFloorSubtype('madera')">
+                                <span>Madera</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Medidas -->
+                <div id="step2" class="config-step">
+                    <h4 style="margin-bottom: 20px; color: var(--primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">Dimensiones del espacio</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ancho (cm) *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-ruler-horizontal input-icon"></i>
+                                <input type="number" id="widthInput" placeholder="Ej: 350" oninput="updateDimensions()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Largo (cm) *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-ruler-vertical input-icon"></i>
+                                <input type="number" id="lengthInput" placeholder="Ej: 420" oninput="updateDimensions()">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Forma o notas especiales</label>
+                        <textarea id="shapeNote" placeholder="Describe si es circular, tiene esquinas especiales, etc..."></textarea>
+                    </div>
+                    
+                    <div style="background: var(--bg); padding: 16px; border-radius: var(--radius-sm); margin-top: 16px; border-left: 4px solid #8AA29E;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                            <i class="fas fa-calculator" style="color: var(--primary);"></i>
+                            <strong style="font-size: 0.95rem;">Área acústica estimada</strong>
+                        </div>
+                        <p id="areaCalc" style="color: var(--text-muted); margin: 0; font-size: 0.9rem;">
+                            Ingresa las medidas para calcular
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Selector Visual de Estilos Filtrados -->
+                <div id="step3" class="config-step">
+                    <div class="styles-header">
+                        <div>
+                            <h4 style="color: var(--primary-dark); margin-bottom: 4px; font-size: clamp(1rem, 2.5vw, 1.1rem);">Selecciona tu textura</h4>
+                            <p style="color: var(--text-muted); font-size: clamp(0.8rem, 2vw, 0.9rem);">
+                                Mostrando: <strong id="selectedCategoryName">Alfombra Modular</strong>
+                            </p>
+                        </div>
+                        <div class="styles-filter">
+                            <button class="filter-chip active" onclick="filterStyles('all')">Todos</button>
+                            <button class="filter-chip" onclick="filterStyles('neutral')">Neutros</button>
+                            <button class="filter-chip" onclick="filterStyles('color')">Color</button>
+                        </div>
+                    </div>
+                    
+                    <div class="styles-grid" id="stylesGrid">
+                        <!-- Se llena dinámicamente -->
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 16px; background: rgba(196,181,165,0.15); border-radius: var(--radius-sm); display: flex; align-items: flex-start; gap: 12px;">
+                        <input type="checkbox" id="needSample" style="width: auto; margin: 4px 0 0 0; flex-shrink: 0;">
+                        <label for="needSample" style="margin: 0; cursor: pointer; font-size: clamp(0.85rem, 2vw, 0.95rem); line-height: 1.5;">
+                            <strong>Solicitar pastillas de muestra acústica gratis</strong><br>
+                            <span style="color: var(--text-muted); font-size: 0.85em;">Te enviamos hasta 3 muestras para evaluar absorción real</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 4: Resumen y Contacto -->
+                <div id="step4" class="config-step">
+                    <div class="summary-card">
+                        <div class="summary-title">
+                            <i class="fas fa-clipboard-check"></i>
+                            Resumen de tu experiencia
+                        </div>
+                        <div id="summaryContent"></div>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 16px; color: var(--primary-dark); font-size: clamp(1rem, 2.5vw, 1.1rem);">Tus datos</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Nombre completo *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="fullname" placeholder="Tu nombre">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Teléfono *</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phone" placeholder="11 1234 5678">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" id="email" placeholder="tu@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Comentarios adicionales</label>
+                        <textarea id="comment" placeholder="¿Algún detalle importante?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Navegación -->
+                <div class="modal-actions">
+                    <button class="btn-back" id="backBtn" onclick="prevStep()" style="opacity: 0; pointer-events: none;">
+                        <i class="fas fa-arrow-left"></i> Atrás
+                    </button>
+                    <button class="btn-next" id="nextBtn" onclick="nextStep()">
+                        Continuar <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <strong id="toastTitle">¡Presupuesto enviado!</strong>
+            <p style="margin: 0; font-size: 0.85rem; opacity: 0.9;" id="toastMsg">Nos comunicaremos en menos de 24hs</p>
+        </div>
+    </div>
+
+    <script>
+        // Estado del configurador
+        const configState = {
+            step: 1,
+            productType: null,
+            floorSubtype: null,
+            width: null,
+            length: null,
+            shapeNote: '',
+            selectedStyles: [],
+            needSample: false,
+            contact: { name: '', phone: '', email: '', comment: '' }
+        };
+
+        // Catálogo de estilos
+        const styleCatalog = {
+            modular: [
+                { id: 'm1', name: 'Arena Profunda', category: 'neutral', img: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=400&auto=format&fit=crop&q=80', material: 'Fieltro Acústico', color: '#C4B5A5' },
+                { id: 'm2', name: 'Salvia Seca', category: 'neutral', img: 'https://images.unsplash.com/photo-1600166898405-da9535204843?w=400&auto=format&fit=crop&q=80', material: 'Lana Merino', color: '#8AA29E' },
+                { id: 'm3', name: 'Cuarzo Rosa', category: 'color', img: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&auto=format&fit=crop&q=80', material: 'Polipropileno', color: '#E3C4B5' },
+                { id: 'm4', name: 'Marfil Silencio', category: 'neutral', img: 'https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=400&auto=format&fit=crop&q=80', material: 'ECONYL', color: '#FDFBF7' },
+                { id: 'm5', name: 'Ondas Sonoras', category: 'color', img: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&auto=format&fit=crop&q=80', material: 'Wool', color: 'Mix' },
+                { id: 'm6', name: 'Telar Fino', category: 'neutral', img: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400&auto=format&fit=crop&q=80', material: 'Poliamida', color: 'Gris' }
+            ],
+            rollo: [
+                { id: 'r1', name: 'Lana Natural NZ', category: 'neutral', img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400&auto=format&fit=crop&q=80', material: 'Lana NZ', color: 'Crudo' },
+                { id: 'r2', name: 'Fieltro Acústico', category: 'neutral', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&auto=format&fit=crop&q=80', material: 'Fieltro', color: 'Arena' },
+                { id: 'r3', name: 'Sisal Natural', category: 'neutral', img: 'https://images.unsplash.com/photo-1558317374-3c2f0958a7aa?w=400&auto=format&fit=crop&q=80', material: 'Fibra', color: 'Natural' },
+                { id: 'r4', name: 'Velvet Lux', category: 'color', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&auto=format&fit=crop&q=80', material: 'Poliéster', color: 'Salvia' },
+                { id: 'r5', name: 'Geometric Silent', category: 'color', img: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=400&auto=format&fit=crop&q=80', material: 'PP', color: 'Mix' },
+                { id: 'r6', name: 'Minimal Loom', category: 'neutral', img: 'https://images.unsplash.com/photo-1522758971460-1d21eed7dc1d?w=400&auto=format&fit=crop&q=80', material: 'Algodón', color: 'B/N' }
+            ],
+            piso: {
+                vinilo: [
+                    { id: 'v1', name: 'Roble Clásico', img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a782?w=400&auto=format&fit=crop&q=80', material: 'SPC 5mm Silent', color: 'Roble' },
+                    { id: 'v2', name: 'Cemento Suave', img: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=400&auto=format&fit=crop&q=80', material: 'SPC 4mm', color: 'Gris' },
+                    { id: 'v3', name: 'Nogal Acústico', img: 'https://images.unsplash.com/photo-1541123603104-512919d6a96c?w=400&auto=format&fit=crop&q=80', material: 'SPC 6.5mm', color: 'Nogal' }
+                ],
+                laminado: [
+                    { id: 'l1', name: 'Merbau Silent', img: 'https://images.unsplash.com/photo-1541123603104-512919d6a96c?w=400&auto=format&fit=crop&q=80', material: 'AC5', color: 'Marrón' },
+                    { id: 'l2', name: 'Pino Nórdico', img: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=400&auto=format&fit=crop&q=80', material: 'AC4', color: 'Blanco' },
+                    { id: 'l3', name: 'Roble Gris', img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a782?w=400&auto=format&fit=crop&q=80', material: 'AC5', color: 'Gris' }
+                ],
+                madera: [
+                    { id: 'w1', name: 'Oak Natural', img: 'https://images.unsplash.com/photo-1541123603104-512919d6a96c?w=400&auto=format&fit=crop&q=80', material: '14mm', color: 'Natural' },
+                    { id: 'w2', name: 'Walnut Lux', img: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=400&auto=format&fit=crop&q=80', material: 'Ingeniería', color: 'Chocolate' }
+                ]
+            }
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            });
+
+            document.getElementById('openModalBtn').addEventListener('click', () => openModal());
+            document.getElementById('heroCta').addEventListener('click', () => openModal());
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            
+            document.querySelectorAll('.btn-select').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const product = e.currentTarget.getAttribute('data-product');
+                    openModal(product);
+                });
+            });
+
+            document.getElementById('configModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('configModal')) closeModal();
+            });
+        });
+
+        function openModal(preselectedProduct = null) {
+            const modal = document.getElementById('configModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            if (preselectedProduct) {
+                selectProductType(preselectedProduct);
+                if (preselectedProduct !== 'piso') setTimeout(() => nextStep(), 100);
+            } else {
+                updateStepVisibility(1);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('configModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            setTimeout(resetConfigurator, 300);
+        }
+
+        function resetConfigurator() {
+            configState.step = 1;
+            configState.productType = null;
+            configState.floorSubtype = null;
+            configState.width = null;
+            configState.length = null;
+            configState.shapeNote = '';
+            configState.selectedStyles = [];
+            configState.needSample = false;
+            configState.contact = { name: '', phone: '', email: '', comment: '' };
+            
+            document.querySelectorAll('.product-option').forEach(el => el.classList.remove('selected'));
+            document.getElementById('pisoOptions').style.display = 'none';
+            document.querySelectorAll('input[name="floorType"]').forEach(el => el.checked = false);
+            document.getElementById('widthInput').value = '';
+            document.getElementById('lengthInput').value = '';
+            document.getElementById('shapeNote').value = '';
+            document.getElementById('needSample').checked = false;
+            document.getElementById('fullname').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('comment').value = '';
+            
+            updateStepVisibility(1);
+        }
+
+        function selectProductType(type) {
+            configState.productType = type;
+            document.querySelectorAll('.product-option').forEach(el => {
+                el.classList.remove('selected');
+                if (el.getAttribute('data-type') === type) el.classList.add('selected');
+            });
+            
+            if (type === 'piso') {
+                document.getElementById('pisoOptions').style.display = 'block';
+                document.getElementById('nextBtn').disabled = true;
+            } else {
+                document.getElementById('pisoOptions').style.display = 'none';
+                document.getElementById('nextBtn').disabled = false;
+                configState.floorSubtype = null;
+            }
+            updateSummary();
+        }
+
+        function updateFloorSubtype(subtype) {
+            configState.floorSubtype = subtype;
+            document.getElementById('nextBtn').disabled = false;
+            updateSummary();
+        }
+
+        function updateDimensions() {
+            configState.width = parseFloat(document.getElementById('widthInput').value) || 0;
+            configState.length = parseFloat(document.getElementById('lengthInput').value) || 0;
+            configState.shapeNote = document.getElementById('shapeNote').value;
+            
+            const area = (configState.width * configState.length) / 10000;
+            const areaText = area > 0 ? `${area.toFixed(2)} m² (${configState.width}cm × ${configState.length}cm)` : 'Ingresa las medidas para calcular';
+            document.getElementById('areaCalc').textContent = areaText;
+            updateSummary();
+        }
+
+        function renderStylesGrid() {
+            const grid = document.getElementById('stylesGrid');
+            grid.innerHTML = '';
+            
+            let styles = [];
+            if (configState.productType === 'piso' && configState.floorSubtype) {
+                styles = styleCatalog.piso[configState.floorSubtype] || [];
+                const names = { vinilo: 'Vinilo SPC', laminado: 'Laminado', madera: 'Madera' };
+                document.getElementById('selectedCategoryName').textContent = `Piso ${names[configState.floorSubtype]}`;
+            } else {
+                styles = styleCatalog[configState.productType] || [];
+                const names = { modular: 'Alfombra Modular', rollo: 'Alfombra de Rollo' };
+                document.getElementById('selectedCategoryName').textContent = names[configState.productType] || '';
+            }
+            
+            styles.forEach(style => {
+                const isSelected = configState.selectedStyles.includes(style.id);
+                const card = document.createElement('div');
+                card.className = `style-card ${isSelected ? 'selected' : ''}`;
+                card.onclick = () => toggleStyle(style.id);
+                card.innerHTML = `
+                    <div class="style-image">
+                        <img src="${style.img}" alt="${style.name}" loading="lazy">
+                    </div>
+                    <div class="style-info">
+                        <h5>${style.name}</h5>
+                        <p>${style.material}</p>
+                        <div class="style-meta">
+                            <span><i class="fas fa-palette" style="margin-right: 4px;"></i>${style.color}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleStyle(styleId) {
+            const index = configState.selectedStyles.indexOf(styleId);
+            if (index > -1) {
+                configState.selectedStyles.splice(index, 1);
+            } else {
+                if (configState.selectedStyles.length < 2) {
+                    configState.selectedStyles.push(styleId);
+                } else {
+                    showToast('Máximo 2 estilos', 'warning');
+                    return;
+                }
+            }
+            renderStylesGrid();
+            updateSummary();
+        }
+
+        function filterStyles(category) {
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+                if (chip.textContent.toLowerCase().includes(category === 'all' ? 'todos' : category === 'neutral' ? 'neutros' : 'color')) {
+                    chip.classList.add('active');
+                }
+            });
+            
+            const cards = document.querySelectorAll('.style-card');
+            cards.forEach((card, index) => {
+                const styleList = configState.productType === 'piso' ? 
+                    styleCatalog.piso[configState.floorSubtype] : 
+                    styleCatalog[configState.productType];
+                
+                if (styleList && styleList[index]) {
+                    const style = styleList[index];
+                    card.style.display = (category === 'all' || style.category === category) ? 'block' : 'none';
+                }
+            });
+        }
+
+        function nextStep() {
+            if (configState.step === 1 && !configState.productType) {
+                showToast('Selecciona un producto', 'error');
+                return;
+            }
+            if (configState.step === 1 && configState.productType === 'piso' && !configState.floorSubtype) {
+                showToast('Selecciona tipo de piso', 'error');
+                return;
+            }
+            if (configState.step === 2 && (!configState.width || !configState.length)) {
+                showToast('Ingresa ancho y largo', 'error');
+                return;
+            }
+            if (configState.step === 3 && configState.selectedStyles.length === 0) {
+                showToast('Selecciona al menos un estilo', 'error');
+                return;
+            }
+            
+            if (configState.step === 4) {
+                submitForm();
+                return;
+            }
+            
+            configState.step++;
+            updateStepVisibility(configState.step);
+        }
+
+        function prevStep() {
+            if (configState.step > 1) {
+                configState.step--;
+                updateStepVisibility(configState.step);
+            }
+        }
+
+        function updateStepVisibility(step) {
+            configState.step = step;
+            
+            document.querySelectorAll('.progress-step').forEach((el, idx) => {
+                const stepNum = idx + 1;
+                el.classList.remove('active', 'completed');
+                if (stepNum === step) el.classList.add('active');
+                else if (stepNum < step) {
+                    el.classList.add('completed');
+                    el.querySelector('.step-circle').innerHTML = '<i class="fas fa-check"></i>';
+                } else {
+                    el.querySelector('.step-circle').textContent = stepNum;
+                }
+            });
+            
+            document.getElementById('progressFill').style.width = `${((step - 1) / 3) * 100}%`;
+            document.getElementById('currentStepNum').textContent = step;
+            
+            document.querySelectorAll('.config-step').forEach((el, idx) => {
+                el.classList.toggle('active', idx + 1 === step);
+            });
+            
+            const backBtn = document.getElementById('backBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            backBtn.style.opacity = step === 1 ? '0' : '1';
+            backBtn.style.pointerEvents = step === 1 ? 'none' : 'auto';
+            
+            if (step === 4) {
+                nextBtn.innerHTML = 'Enviar <i class="fas fa-paper-plane"></i>';
+                renderSummary();
+            } else {
+                nextBtn.innerHTML = 'Continuar <i class="fas fa-arrow-right"></i>';
+            }
+            
+            if (step === 3) renderStylesGrid();
+            
+            if (step === 1 && configState.productType === 'piso' && !configState.floorSubtype) {
+                nextBtn.disabled = true;
+            } else {
+                nextBtn.disabled = false;
+            }
+        }
+
+        function renderSummary() {
+            const content = document.getElementById('summaryContent');
+            const typeNames = {
+                modular: 'Alfombra Modular',
+                rollo: 'Alfombra de Rollo',
+                piso: `Piso ${configState.floorSubtype ? configState.floorSubtype.charAt(0).toUpperCase() + configState.floorSubtype.slice(1) : ''}`
+            };
+            
+            const area = ((configState.width * configState.length) / 10000).toFixed(2);
+            
+            let stylesHtml = '';
+            if (configState.selectedStyles.length > 0) {
+                const styleNames = configState.selectedStyles.map(id => {
+                    let style;
+                    if (configState.productType === 'piso') {
+                        style = styleCatalog.piso[configState.floorSubtype]?.find(s => s.id === id);
+                    } else {
+                        style = styleCatalog[configState.productType]?.find(s => s.id === id);
+                    }
+                    return style ? style.name : '';
+                }).filter(Boolean).join(', ');
+                stylesHtml = `<div class="summary-item"><span class="summary-label">Estilos</span><span class="summary-value">${styleNames}</span></div>`;
+            }
+            
+            content.innerHTML = `
+                <div class="summary-item">
+                    <span class="summary-label">Producto</span>
+                    <span class="summary-value">${typeNames[configState.productType] || ''}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Medidas</span>
+                    <span class="summary-value">${configState.width}cm × ${configState.length}cm (${area}m²)</span>
+                </div>
+                ${configState.shapeNote ? `<div class="summary-item"><span class="summary-label">Notas</span><span class="summary-value">${configState.shapeNote}</span></div>` : ''}
+                ${stylesHtml}
+                ${document.getElementById('needSample').checked ? '<div class="summary-item"><span class="summary-label">Muestras</span><span class="summary-value">Sí</span></div>' : ''}
+            `;
+        }
+
+        function updateSummary() {
+            if (configState.step === 4) renderSummary();
+        }
+
+        function submitForm() {
+            const name = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            
+            if (!name || !phone || !email) {
+                showToast('Completa todos los campos', 'error');
+                return;
+            }
+            
+            configState.contact = { name, phone, email, comment: document.getElementById('comment').value };
+            configState.needSample = document.getElementById('needSample').checked;
+            
+            console.log('Lead:', configState);
+            closeModal();
+            setTimeout(() => showToast('¡Presupuesto solicitado!', 'success'), 300);
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('.toast-icon i');
+            const title = document.getElementById('toastTitle');
+            
+            if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+                toast.querySelector('.toast-icon').style.color = '#C4B5A5';
+            } else if (type === 'warning') {
+                icon.className = 'fas fa-info-circle';
+                toast.querySelector('.toast-icon').style.color = '#E3C4B5';
+            } else {
+                icon.className = 'fas fa-check';
+                toast.querySelector('.toast-icon').style.color = 'var(--accent-light)';
+            }
+            
+            title.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+    </script>
+</body>
+</html>
